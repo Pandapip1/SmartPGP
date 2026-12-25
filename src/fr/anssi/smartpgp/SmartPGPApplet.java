@@ -31,22 +31,26 @@ import javacard.security.KeyBuilder;
 import javacardx.apdu.ExtendedLength;
 import javacardx.crypto.Cipher;
 
-public final class SmartPGPApplet extends Applet implements ExtendedLength {
+public class SmartPGPApplet extends Applet implements ExtendedLength {
 
     private final Common common;
     private final ECCurves ec;
-    private final Persistent data;
+    protected Persistent data;
 
     private final Transients transients;
 
     public SmartPGPApplet() {
+        this(new Persistent());
+    }
+
+    protected SmartPGPApplet(final Persistent data) {
         common = new Common();
         ec = new ECCurves();
-        data = new Persistent();
+        this.data = data;
         transients = new Transients();
     }
 
-    public static final void install(byte[] buf, short off, byte len) {
+    public static void install(byte[] buf, short off, byte len) {
         new SmartPGPApplet().register(buf, (short)(off + 1), buf[off]);
     }
 

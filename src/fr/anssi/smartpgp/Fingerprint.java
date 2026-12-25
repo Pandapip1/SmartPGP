@@ -28,7 +28,11 @@ public final class Fingerprint {
     protected final byte[] data;
 
     protected Fingerprint() {
-        data = new byte[Constants.FINGERPRINT_SIZE];
+        this(new byte[Constants.FINGERPRINT_SIZE]);
+    }
+
+    protected Fingerprint(final byte[] data) {
+        this.data = data;
     }
 
     protected final void reset(final boolean isRegistering) {

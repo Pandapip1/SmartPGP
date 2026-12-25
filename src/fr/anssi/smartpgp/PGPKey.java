@@ -49,21 +49,26 @@ public final class PGPKey {
     protected final byte[] attributes;
     protected byte attributes_length;
 
-    private boolean has_been_generated;
+    protected boolean has_been_generated;
 
-    private KeyPair keys;
+    protected KeyPair keys;
 
     protected PGPKey() {
-        fingerprint = new Fingerprint();
-        generation_date = new byte[Constants.GENERATION_DATE_SIZE];
-
-        certificate = new byte[Constants.cardholderCertificateMaxLength()];
-        certificate_length = 0;
-
-        attributes = new byte[Constants.ALGORITHM_ATTRIBUTES_MAX_LENGTH];
-        attributes_length = 0;
-
+        this(new Fingerprint(),
+             new byte[Constants.GENERATION_DATE_SIZE],
+             new byte[Constants.cardholderCertificateMaxLength()],
+             new byte[Constants.ALGORITHM_ATTRIBUTES_MAX_LENGTH]);
         reset(true);
+    }
+
+    protected PGPKey(final Fingerprint fingerprint,
+                     final byte[] generation_date,
+                     final byte[] certificate,
+                     final byte[] attributes) {
+        this.fingerprint = fingerprint;
+        this.generation_date = generation_date;
+        this.certificate = certificate;
+        this.attributes = attributes;
     }
 
     private final void resetKeys(final boolean isRegistering) {

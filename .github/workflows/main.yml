@@ -40,6 +40,11 @@ jobs:
           patch -p1 -R < .github/workflows/rsa-4096.patch
           mv SmartPGPApplet.cap SmartPGPApplet-rsa_up_to_4096.cap
 
+      - name: Build upgradable applet (RSA 2048)
+        run: |
+          JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64 ant convert-upgradable
+          mv SmartPGPApplet-upgradable.cap SmartPGPApplet-upgradable-rsa_up_to_2048.cap
+
       - name: Gather applets
         run: |
           mkdir -p output/SmartPGP-${{ env.SUFFIX }}

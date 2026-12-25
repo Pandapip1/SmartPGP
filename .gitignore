@@ -1,3 +1,5 @@
 ant-javacard.jar
 build
 SmartPGPApplet.cap
+SmartPGPApplet-upgradable.cap
+build-upgradable

@@ -10,4 +10,12 @@
       </cap>
     </javacard>
   </target>
+  <target name="convert-upgradable">
+    <javacard jckit="oracle_javacard_sdks/jc304_kit">
+      <cap export="build-upgradable" output="SmartPGPApplet-upgradable.cap" sources="src:src-upgrade" aid="d27600012401" version="1.0">
+        <applet class="fr.anssi.smartpgp.UpgradableSmartPGPApplet" aid="d276000124010304AFAF000000000000"/>
+        <import exps="globalplatform_exports/org.globalplatform.upgrade-1.1/exports" jar="globalplatform_exports/org.globalplatform.upgrade-1.1/gpapi-upgrade.jar"/>
+      </cap>
+    </javacard>
+  </target>
 </project>

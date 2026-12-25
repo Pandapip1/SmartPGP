@@ -91,52 +91,70 @@ public final class Persistent {
 
 
     protected Persistent() {
-        login = new byte[Constants.specialDoMaxLength()];
-        login_length = 0;
+        this(new byte[Constants.specialDoMaxLength()],
+             new byte[Constants.specialDoMaxLength()],
+             newPGPKeys(),
+             newFingerprints(),
+             new byte[Constants.NAME_MAX_LENGTH],
+             new byte[Constants.LANG_MAX_LENGTH],
+             new byte[3],
+             new byte[Constants.specialDoMaxLength()],
+             new byte[Constants.specialDoMaxLength()],
+             new byte[Constants.specialDoMaxLength()],
+             new byte[Constants.specialDoMaxLength()],
+             new byte[Constants.specialDoMaxLength()],
+             new OwnerPIN(Constants.USER_PIN_RETRY_COUNT, Constants.USER_PIN_MAX_SIZE),
+             new OwnerPIN(Constants.USER_PUK_RETRY_COUNT, Constants.USER_PUK_MAX_SIZE),
+             new OwnerPIN(Constants.ADMIN_PIN_RETRY_COUNT, Constants.ADMIN_PIN_MAX_SIZE));
+        reset(true);
+    }
 
-        url = new byte[Constants.specialDoMaxLength()];
-        url_length = 0;
+    protected Persistent(final byte[] login,
+                         final byte[] url,
+                         final PGPKey[] pgp_keys,
+                         final Fingerprint[] fingerprints,
+                         final byte[] name,
+                         final byte[] lang,
+                         final byte[] digital_signature_counter,
+                         final byte[] do_0101,
+                         final byte[] do_0102,
+                         final byte[] do_0103,
+                         final byte[] do_0104,
+                         final byte[] key_derivation_function,
+                         final OwnerPIN user_pin,
+                         final OwnerPIN user_puk,
+                         final OwnerPIN admin_pin) {
+        this.login = login;
+        this.url = url;
+        this.pgp_keys = pgp_keys;
+        this.fingerprints = fingerprints;
+        this.name = name;
+        this.lang = lang;
+        this.digital_signature_counter = digital_signature_counter;
+        this.do_0101 = do_0101;
+        this.do_0102 = do_0102;
+        this.do_0103 = do_0103;
+        this.do_0104 = do_0104;
+        this.key_derivation_function = key_derivation_function;
+        this.user_pin = user_pin;
+        this.user_puk = user_puk;
+        this.admin_pin = admin_pin;
+    }
 
-        fingerprints = new Fingerprint[FINGERPRINTS_LENGTH];
+    private static PGPKey[] newPGPKeys() {
+        final PGPKey[] keys = new PGPKey[PGP_KEYS_LENGTH];
+        for(byte i = 0; i < keys.length; ++i) {
+            keys[i] = new PGPKey();
+        }
+        return keys;
+    }
+
+    private static Fingerprint[] newFingerprints() {
+        final Fingerprint[] fingerprints = new Fingerprint[FINGERPRINTS_LENGTH];
         for(byte i = 0; i < fingerprints.length; ++i) {
             fingerprints[i] = new Fingerprint();
         }
-
-        name = new byte[Constants.NAME_MAX_LENGTH];
-        name_length = 0;
-
-        lang = new byte[Constants.LANG_MAX_LENGTH];
-        lang_length = 0;
-
-        digital_signature_counter = new byte[3];
-
-        do_0101 = new byte[Constants.specialDoMaxLength()];
-        do_0101_length = 0;
-
-        do_0102 = new byte[Constants.specialDoMaxLength()];
-        do_0102_length = 0;
-
-        do_0103 = new byte[Constants.specialDoMaxLength()];
-        do_0103_length = 0;
-
-        do_0104 = new byte[Constants.specialDoMaxLength()];
-        do_0104_length = 0;
-
-        aes_key = null;
-
-        pgp_keys = new PGPKey[PGP_KEYS_LENGTH];
-        for(byte i = 0; i < pgp_keys.length; ++i) {
-            pgp_keys[i] = new PGPKey();
-        }
-
-        key_derivation_function = new byte[Constants.specialDoMaxLength()];
-        key_derivation_function_length = 0;
-
-        user_pin = new OwnerPIN(Constants.USER_PIN_RETRY_COUNT, Constants.USER_PIN_MAX_SIZE);
-        user_puk = new OwnerPIN(Constants.USER_PUK_RETRY_COUNT, Constants.USER_PUK_MAX_SIZE);
-        admin_pin = new OwnerPIN(Constants.ADMIN_PIN_RETRY_COUNT, Constants.ADMIN_PIN_MAX_SIZE);
-
-        reset(true);
+        return fingerprints;
     }
 
     protected void reset(final boolean isRegistering) {

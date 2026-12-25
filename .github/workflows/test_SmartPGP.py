@@ -343,12 +343,42 @@ def test_ec_prime256v1(token, PIN1, PIN3, repeat):
     test_ec_prime256v1_decrypt(token, PIN1, PIN3, repeat)
 
 
+def select(token, aid):
+    token.send_apdu([0x00, 0xA4, 0x04, 0x00], list(bytes.fromhex(aid)))
+
+
+def check_pin_status(token, verified):
+    for pin_bank in (1, 2, 3):
+        if (token.get_pin_status(pin_bank) == 9000) != verified:
+            print(f"[-] BAD status of PW{pin_bank}")
+            raise BadTestResult
+
+
+def test_pin_status_after_select(token, PIN1, PIN3):
+    print("[+] === Test PIN status after SELECT ===")
+
+    token.verify_pin(1, PIN1)
+    token.verify_pin(2, PIN1)
+    token.verify_pin(3, PIN3)
+
+    print("[+] Select the application again")
+    select(token, "D276000124010304AFAF000000000000")
+    check_pin_status(token, True)
+
+    print("[+] Select another application and this one again")
+    select(token, "D276000124010304AFAF000000000001")
+    select(token, "D276000124010304AFAF000000000000")
+    check_pin_status(token, False)
+
+
 def main(rsa, ec, repeat):
     # True/False == with/without debug
     token = OpenPGPpy.OpenPGPcard(False)
 
     PIN1 = "123456"
     PIN3 = "12345678"
+
+    test_pin_status_after_select(token, PIN1, PIN3)
 
     if rsa:
         test_rsa_2048(token, PIN1, PIN3, repeat)

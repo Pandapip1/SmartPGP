@@ -44,10 +44,13 @@ public final class Transients {
     private final boolean[] booleans;
     private static final byte BOOLEAN_OFFSET_CHAINING_OUTPUT = 0;
     private static final byte BOOLEAN_OFFSET_CHAINING_INPUT = BOOLEAN_OFFSET_CHAINING_OUTPUT + 1;
-    private static final byte BOOLEAN_OFFSET_USER_PIN_MODE_81 = BOOLEAN_OFFSET_CHAINING_INPUT + 1;
-    private static final byte BOOLEAN_OFFSET_USER_PIN_MODE_82 = BOOLEAN_OFFSET_USER_PIN_MODE_81 + 1;
-    private static final byte BOOLEAN_OFFSET_SECURE_MESSAGING_OK = BOOLEAN_OFFSET_USER_PIN_MODE_82 + 1;
+    private static final byte BOOLEAN_OFFSET_SECURE_MESSAGING_OK = BOOLEAN_OFFSET_CHAINING_INPUT + 1;
     private static final byte BOOLEANS_SIZE = BOOLEAN_OFFSET_SECURE_MESSAGING_OK + 1;
+
+    private final boolean[] userPinModes;
+    private static final byte USER_PIN_MODE_OFFSET_81 = 0;
+    private static final byte USER_PIN_MODE_OFFSET_82 = USER_PIN_MODE_OFFSET_81 + 1;
+    private static final byte USER_PIN_MODES_SIZE = USER_PIN_MODE_OFFSET_82 + 1;
 
 
     protected Transients() {
@@ -59,6 +62,8 @@ public final class Transients {
                                                 JCSystem.CLEAR_ON_DESELECT);
         booleans = JCSystem.makeTransientBooleanArray(BOOLEANS_SIZE,
                                                       JCSystem.CLEAR_ON_DESELECT);
+        userPinModes = JCSystem.makeTransientBooleanArray(USER_PIN_MODES_SIZE,
+                                                          JCSystem.CLEAR_ON_RESET);
     }
 
     protected final void clear() {
@@ -70,6 +75,9 @@ public final class Transients {
         }
         for(byte i = 0; i < booleans.length; ++i) {
             booleans[i] = false;
+        }
+        for(byte i = 0; i < userPinModes.length; ++i) {
+            userPinModes[i] = false;
         }
     }
 
@@ -162,19 +170,19 @@ public final class Transients {
     }
 
     protected final void setUserPinMode81(final boolean is81) {
-        booleans[BOOLEAN_OFFSET_USER_PIN_MODE_81] = is81;
+        userPinModes[USER_PIN_MODE_OFFSET_81] = is81;
     }
 
     protected final boolean userPinMode81() {
-        return booleans[BOOLEAN_OFFSET_USER_PIN_MODE_81];
+        return userPinModes[USER_PIN_MODE_OFFSET_81];
     }
 
     protected final void setUserPinMode82(final boolean is82) {
-        booleans[BOOLEAN_OFFSET_USER_PIN_MODE_82] = is82;
+        userPinModes[USER_PIN_MODE_OFFSET_82] = is82;
     }
 
     protected final boolean userPinMode82() {
-        return booleans[BOOLEAN_OFFSET_USER_PIN_MODE_82];
+        return userPinModes[USER_PIN_MODE_OFFSET_82];
     }
 
     protected final void setSecureMessagingOk(final boolean ok) {

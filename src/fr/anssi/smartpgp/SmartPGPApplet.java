@@ -1533,7 +1533,9 @@ public final class SmartPGPApplet extends Applet implements ExtendedLength {
 
         if(apdu.isISOInterindustryCLA() && selectingApplet()) {
 
-            clearConnection();
+            if(!reSelectingApplet()) {
+                clearConnection();
+            }
 
             if(data.isTerminated) {
                 ISOException.throwIt(Constants.SW_TERMINATED);

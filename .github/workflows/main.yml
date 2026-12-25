@@ -95,6 +95,7 @@ jobs:
           sleep 2
           pcsc_scan -c -v
           opensc-tool -s 80b800001810d276000124010304AFAF000000000000050000020F0F00
+          opensc-tool -s 80b800001810d276000124010304AFAF000000000001050000020F0F00
 
       - name: Run tests
         run: |

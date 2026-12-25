@@ -1527,6 +1527,12 @@ public final class SmartPGPApplet extends Applet implements ExtendedLength {
         sm.clearSession(transients);
     }
 
+    public final void deselect() {
+        if(sm.isSessionAvailable()) {
+            clearConnection();
+        }
+    }
+
     public final void process(final APDU apdu) {
 
         final byte[] apdubuf = apdu.getBuffer();

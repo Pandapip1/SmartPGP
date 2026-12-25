@@ -72,7 +72,7 @@ jobs:
 
       - name: Build and launch jcardsim
         run: |
-          git clone https://github.com/licel/jcardsim
+          git clone -b reselecting-applet https://github.com/Pandapip1/jcardsim
           cd jcardsim
           export JC_CLASSIC_HOME=$(pwd)/../oracle_javacard_sdks/jc305u4_kit/
           mvn --quiet initialize

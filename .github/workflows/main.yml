@@ -79,6 +79,9 @@ jobs:
           mvn --quiet clean package -DskipTests=true
           cd ..
 
+      - name: Run JUnit tests
+        run: mvn --quiet -f tests/pom.xml test
+
       - name: Install test dependencies
         run: |
           sudo apt install -y python3-setuptools python3-pyscard python3-pyasn1
